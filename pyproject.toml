@@ -1,0 +1,63 @@
+[project]
+name = "interpro-mcp"
+version = "0.1.0"
+description = "InterPro REST API tools available through the Model Context Protocol (MCP)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Catherine Nyambura", email = "cnyambura@example.com"}
+]
+keywords = [
+    "interpro",
+    "mcp",
+    "model-context-protocol",
+    "protein",
+    "bioinformatics",
+    "api",
+    "uniprot",
+    "pfam",
+    "pdb"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Software Development :: Libraries :: Python Modules"
+]
+dependencies = [
+    "aiohttp>=3.13.0",
+    "fastmcp>=2.12.4",
+    "mcp>=1.16.0",
+    "python-dotenv>=1.1.1",
+    "requests>=2.32.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/cnyambura/interpro-mcp"
+Documentation = "https://github.com/cnyambura/interpro-mcp#readme"
+Repository = "https://github.com/cnyambura/interpro-mcp"
+Issues = "https://github.com/cnyambura/interpro-mcp/issues"
+
+[project.scripts]
+interpro-mcp = "interpro_mcp_server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["interpro_api.py", "interpro_mcp_server.py"]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+]
